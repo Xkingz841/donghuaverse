@@ -1,44 +1,62 @@
 export default function handler(req, res) {
-  const q = (req.query.q || req.query.query || req.query.search || "").toLowerCase();
+  const q = (req.query.q || "").toLowerCase();
 
   const data = [
     {
-      title: "Apotheosis",
-      name: "Apotheosis",
+      id: "apotheosis",
       slug: "apotheosis",
-      url: "#",
-      link: "#",
-      cover: "https://placehold.co/300x450/png?text=Apotheosis",
-      image: "https://placehold.co/300x450/png?text=Apotheosis",
+      judul: "Apotheosis",
+      nama: "Apotheosis",
+      title: "Apotheosis",
       poster: "https://placehold.co/300x450/png?text=Apotheosis",
-      thumbnail: "https://placehold.co/300x450/png?text=Apotheosis",
-      episode: "Episode 100",
+      gambar: "https://placehold.co/300x450/png?text=Apotheosis",
+      sampul: "https://placehold.co/300x450/png?text=Apotheosis",
+      sinopsis: "Luo Zheng berjuang naik ke puncak dunia bela diri.",
+      deskripsi: "Luo Zheng berjuang naik ke puncak dunia bela diri.",
+      tahun: "2022",
+      tahun_rilis: "2022",
+      episode: "100",
+      total_episode: "100",
       status: "Ongoing",
-      type: "Donghua"
+      peringkat: "8.5",
+      skor: "8.5",
+      genre: ["Action", "Fantasy"],
+      url: "#",
+      link: "#"
     },
     {
-      title: "Perfect World",
-      name: "Perfect World",
+      id: "perfect-world",
       slug: "perfect-world",
-      url: "#",
-      link: "#",
-      cover: "https://placehold.co/300x450/png?text=Perfect+World",
-      image: "https://placehold.co/300x450/png?text=Perfect+World",
+      judul: "Perfect World",
+      nama: "Perfect World",
+      title: "Perfect World",
       poster: "https://placehold.co/300x450/png?text=Perfect+World",
-      thumbnail: "https://placehold.co/300x450/png?text=Perfect+World",
-      episode: "Episode 200",
+      gambar: "https://placehold.co/300x450/png?text=Perfect+World",
+      sampul: "https://placehold.co/300x450/png?text=Perfect+World",
+      sinopsis: "Shi Hao lahir dengan tulang supreme dan menantang langit.",
+      deskripsi: "Shi Hao lahir dengan tulang supreme dan menantang langit.",
+      tahun: "2021",
+      tahun_rilis: "2021",
+      episode: "200",
+      total_episode: "200",
       status: "Ongoing",
-      type: "Donghua"
+      peringkat: "8.8",
+      skor: "8.8",
+      genre: ["Action", "Adventure"],
+      url: "#",
+      link: "#"
     }
   ];
 
-  const results = q ? data.filter(d => d.title.toLowerCase().includes(q)) : data;
+  const hasil = q ? data.filter(d => d.judul.toLowerCase().includes(q)) : data;
 
   res.status(200).json({
     status: true,
-    message: "API DonghuaVerse jalan bre",
-    results,
-    data: results,
-    result: results
+    results: hasil,
+    data: hasil,
+    result: hasil,
+    hasil: hasil,
+    daftar: hasil,
+    items: hasil
   });
 }
