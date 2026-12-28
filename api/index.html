@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#070a12" />
+<title>DonghuaVerse — Cari Donghua Favoritmu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a12;
+    --panel:rgba(255,255,255,.045);
+    --panel-solid:#0e1422;
+    --line:rgba(255,255,255,.09);
+    --text:#eef1f8;
+    --muted:#8b93a7;
+    --accent:#8b5cf6;
+    --accent-2:#22d3ee;
+    --danger:#fb7185;
+    --radius:18px;
+    --shadow:0 24px 60px -20px rgba(0,0,0,.75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(139,92,246,.22), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(34,211,238,.14), transparent 55%),
+      radial-gradient(700px 600px at 50% 110%, rgba(139,92,246,.10), transparent 60%);
+    pointer-events:none;
+    z-index:-1;
+  }
+  img{display:block;max-width:100%}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    background:rgba(7,10,18,.72);
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .nav{
+    max-width:1200px;
+    margin:0 auto;
+    padding:16px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    letter-spacing:-.5px;
+    font-size:19px;
+  }
+  .logo-mark{
+    width:34px;height:34px;
+    border-radius:11px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow:0 6px 20px rgba(139,92,246,.4);
+  }
+  .logo-mark svg{width:18px;height:18px}
+  .logo span{
+    background:linear-gradient(90deg,#fff,#b9c2d9);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .nav-tag{
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:7px 13px;
+    border-radius:999px;
+    background:rgba(255,255,255,.03);
+    white-space:nowrap;
+  }
+  .nav-tag b{color:var(--accent-2);font-weight:700}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:900px;
+    margin:0 auto;
+    padding:72px 22px 38px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    font-weight:600;
+    color:#c9d0e3;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--line);
+    padding:8px 15px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent-2);
+    box-shadow:0 0 12px var(--accent-2);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+  h1{
+    font-size:clamp(34px,6vw,62px);
+    line-height:1.06;
+    letter-spacing:-2px;
+    font-weight:800;
+    margin-bottom:16px;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,#a78bfa 0%,#22d3ee 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .sub{
+    color:var(--muted);
+    font-size:clamp(14px,2.3vw,16.5px);
+    line-height:1.7;
+    max-width:540px;
+    margin:0 auto 34px;
+  }
+
+  /* ---------- SEARCH ---------- */
+  .search-wrap{position:relative;max-width:680px;margin:0 auto}
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 8px 8px 20px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08);
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .search-box:focus-within{
+    border-color:rgba(139,92,246,.65);
+    background:rgba(255,255,255,.075);
+    box-shadow:0 0 0 4px rgba(139,92,246,.14), 0 20px 50px -20px rgba(0,0,0,.8);
+  }
+  .search-icon{color:var(--muted);flex:none;display:grid;place-items:center}
+  .search-icon svg{width:20px;height:20px}
+  #q{
+    flex:1;
+    min-width:0;
+    background:none;
+    border:0;
+    outline:none;
+    font-size:16px;
+    padding:14px 0;
+  }
+  #q::placeholder{color:#6f7891}
+  .search-btn{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 22px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:14.5px;
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),#6366f1);
+    box-shadow:0 8px 22px -8px rgba(139,92,246,.9);
+    transition:transform .15s, filter .15s;
+  }
+  .search-btn:hover{filter:brightness(1.1)}
+  .search-btn:active{transform:scale(.97)}
+  .search-btn svg{width:16px;height:16px}
+
+  /* ---------- RESULTS ---------- */
+  main{max-width:1200px;margin:0 auto;padding:18px 22px 80px}
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    margin:26px 0 22px;
+  }
+  [hidden]{display:none!important}
+  .toolbar h2{font-size:17px;font-weight:700;letter-spacing:-.3px}
+  .toolbar h2 span{color:var(--muted);font-weight:500;font-size:13.5px;margin-left:6px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--muted);
+    padding:8px 15px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+    transition:.18s;
+  }
+  .chip:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+  .chip.active{
+    color:#fff;
+    background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(99,102,241,.9));
+    border-color:transparent;
+    box-shadow:0 6px 18px -8px rgba(139,92,246,.9);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
+    gap:22px 18px;
+  }
+  .card{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--panel-solid);
+    border:1px solid rgba(255,255,255,.06);
+    cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
+    animation:rise .45s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(139,92,246,.5);
+    box-shadow:0 26px 50px -22px rgba(0,0,0,.9), 0 0 0 1px rgba(139,92,246,.2);
+  }
+  .poster{
+    position:relative;
+    aspect-ratio:2/3;
+    overflow:hidden;
+    background:linear-gradient(135deg,#1a2137,#0d1220);
+  }
+  .poster img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .poster img{transform:scale(1.06)}
+  .poster::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(7,10,18,.92) 0%,rgba(7,10,18,.15) 42%,transparent 65%);
+  }
+  .badge{
+    position:absolute;
+    top:10px;left:10px;
+    z-index:2;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    padding:5px 9px;
+    border-radius:7px;
+    background:rgba(7,10,18,.72);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .badge.ongoing{color:#4ade80}
+  .badge.completed{color:#60a5fa}
+  .rating{
+    position:absolute;
+    top:10px;right:10px;
+    z-index:2;
+    display:flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;
+    padding:5px 8px;
+    border-radius:7px;
+    background:rgba(7,10,18,.72);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .rating svg{width:11px;height:11px;color:#fbbf24}
+  .play{
+    position:absolute;
+    z-index:2;
+    left:50%;top:50%;
+    transform:translate(-50%,-50%) scale(.7);
+    width:48px;height:48px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.3);
+    opacity:0;
+    transition:.25s;
+  }
+  .card:hover .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .play svg{width:18px;height:18px;margin-left:2px}
+  .card-body{padding:12px 12px 15px}
+  .card-title{
+    font-size:13.5px;
+    font-weight:700;
+    line-height:1.4;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    margin-bottom:5px;
+  }
+  .card-meta{
+    font-size:11.5px;
+    color:var(--muted);
+    display:flex;gap:7px;align-items:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .card-meta i{width:3px;height:3px;border-radius:50%;background:#4b5468;flex:none}
+
+  /* skeleton */
+  .sk{border-radius:16px;overflow:hidden;background:var(--panel-solid);border:1px solid rgba(255,255,255,.05)}
+  .sk-poster{aspect-ratio:2/3;background:linear-gradient(100deg,#111827 30%,#1b2438 50%,#111827 70%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+  .sk-line{height:11px;border-radius:5px;margin:12px;background:linear-gradient(100deg,#141b2b 30%,#1e273c 50%,#141b2b 70%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+  .sk-line.short{width:55%}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  /* states */
+  .state{
+    text-align:center;
+    padding:70px 20px;
+    grid-column:1/-1;
+  }
+  .state-icon{
+    width:74px;height:74px;
+    margin:0 auto 20px;
+    border-radius:22px;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
+  .state-icon svg{width:32px;height:32px}
+  .state h3{font-size:18px;margin-bottom:8px;letter-spacing:-.3px}
+  .state p{color:var(--muted);font-size:14px;max-width:380px;margin:0 auto 22px;line-height:1.65}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:12px;
+    font-weight:700;font-size:13.5px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    transition:.18s;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+  .btn-ghost svg{width:15px;height:15px}
+
+  /* ---------- MODAL ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:100;
+    display:none;
+    align-items:center;justify-content:center;
+    padding:20px;
+    background:rgba(4,6,12,.78);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+  }
+  .modal.open{display:flex;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0}}
+  .modal-panel{
+    width:min(820px,100%);
+    max-height:90vh;
+    overflow:auto;
+    background:#0c111d;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    animation:pop .28s cubic-bezier(.2,.8,.2,1);
+    position:relative;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+  .modal-close{
+    position:absolute;top:14px;right:14px;z-index:5;
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(7,10,18,.7);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(8px);
+    transition:.18s;
+  }
+  .modal-close:hover{background:rgba(255,255,255,.15);transform:rotate(90deg)}
+  .modal-close svg{width:17px;height:17px}
+  .modal-grid{display:grid;grid-template-columns:280px 1fr}
+  .modal-poster{position:relative;min-height:100%;background:#0a0f1a}
+  .modal-poster img{width:100%;height:100%;object-fit:cover;min-height:420px}
+  .modal-body{padding:34px 32px 32px}
+  .modal-body h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.8px;line-height:1.2;margin-bottom:10px}
+  .modal-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:16px;color:var(--muted);font-size:12.5px;font-weight:500}
+  .modal-meta .sep{width:3px;height:3px;border-radius:50%;background:#4b5468}
+  .genres{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+  .genre{
+    font-size:11.5px;font-weight:600;
+    padding:5px 11px;border-radius:7px;
+    background:rgba(139,92,246,.14);
+    border:1px solid rgba(139,92,246,.28);
+    color:#c4b5fd;
+  }
+  .modal-body p.syn{
+    color:#a6aec2;
+    font-size:14px;
+    line-height:1.75;
+    margin-bottom:24px;
+  }
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-actions .primary{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 24px;border-radius:12px;
+    font-weight:700;font-size:14px;color:#fff;
+    background:linear-gradient(135deg,var(--accent),#6366f1);
+    box-shadow:0 10px 26px -10px rgba(139,92,246,.9);
+  }
+  .modal-actions .primary svg{width:15px;height:15px}
+  .modal-actions .primary:hover{filter:brightness(1.1)}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,.05);
+    padding:30px 22px;
+    text-align:center;
+    color:#5f6880;
+    font-size:12.5px;
+    line-height:1.7;
+  }
+  footer b{color:#9aa3b8;font-weight:600}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:720px){
+    .nav{padding:13px 16px}
+    .nav-tag{display:none}
+    .hero{padding:48px 16px 28px}
+    h1{letter-spacing:-1.2px}
+    main{padding:12px 16px 60px}
+    .search-box{padding:6px 6px 6px 16px;border-radius:17px}
+    #q{padding:13px 0;font-size:15px}
+    .search-btn{padding:12px 16px}
+    .search-btn span{display:none}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 12px}
+    .modal-grid{grid-template-columns:1fr}
+    .modal-poster img{min-height:0;max-height:320px}
+    .modal-body{padding:24px 20px 26px}
+    .modal-panel{border-radius:18px}
+  }
+  @media (max-width:420px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .toolbar{margin:20px 0 16px}
+    .chip{padding:7px 12px;font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 8 6 4-6 4V8Z"/><rect x="2" y="3" width="20" height="18" rx="4"/></svg>
+      </span>
+      <span>DonghuaVerse</span>
+    </a>
+    <div class="nav-tag">Powered by <b>Meta API</b></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span> Ribuan judul donghua dalam satu tempat</div>
+  <h1>Temukan <em>donghua</em><br>favorit berikutnya.</h1>
+  <p class="sub">Cari berdasarkan judul, genre, atau tahun rilis. Cepat, ringan, dan enak dipakai di HP maupun desktop.</p>
+
+  <div class="search-wrap">
+    <form class="search-box" id="searchForm" autocomplete="off">
+      <span class="search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input id="q" type="search" placeholder="Cari judul donghua…" aria-label="Cari donghua" />
+      <button class="search-btn" type="submit">
+        <span>Cari</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<main>
+  <div class="toolbar" id="toolbar" hidden>
+    <h2 id="resultTitle">Rekomendasi <span id="resultCount"></span></h2>
+    <div class="chips" id="chips">
+      <button class="chip active" data-status="all">Semua</button>
+      <button class="chip" data-status="ongoing">Ongoing</button>
+      <button class="chip" data-status="completed">Completed</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail donghua">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-grid">
+      <div class="modal-poster"><img id="mPoster" alt="" /></div>
+      <div class="modal-body">
+        <h2 id="mTitle"></h2>
+        <div class="modal-meta" id="mMeta"></div>
+        <div class="genres" id="mGenres"></div>
+        <p class="syn" id="mSyn"></p>
+        <div class="modal-actions" id="mActions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <b>DonghuaVerse</b> — dibuat untuk para pencinta donghua.<br>
+  Data disediakan oleh API Meta. UI responsif untuk semua perangkat.
+</footer>
+
+<script>
+/* ============================================================
+   1. KONFIGURASI API  —  ubah bagian ini sesuai API lo
+   ============================================================ */
+const CONFIG = {
+  // Endpoint pencarian dari API Meta
+  endpoint: "/api/donghua",
+
+  // Nama parameter query, misal ?q=naruto
+  queryParam: "q",
+
+  // Parameter tambahan (opsional), misal { limit: 24 }
+  extraParams: {action: "search"},
+
+  // Header tambahan (opsional), misal { Authorization: "Bearer ..." }
+  headers: {},
+
+  // Kalau struktur JSON API lo beda, sesuaikan nama field-nya di sini.
+  // Urutan = prioritas. Boleh tambah nama alternatif.
+  fields: {
+    id:       ["id", "_id", "slug"],
+    title:    ["title", "name", "judul"],
+    poster:   ["poster", "image", "cover", "thumbnail", "poster_url"],
+    synopsis: ["synopsis", "description", "overview", "sinopsis", "desc"],
+    year:     ["year", "release_year", "rilis", "aired"],
+    episodes: ["episodes", "total_episode", "eps", "episode_count"],
+    status:   ["status", "airing_status"],
+    rating:   ["rating", "score", "vote_average"],
+    genres:   ["genres", "genre", "tags"],
+    url:      ["embed", "url", "link", "watch_url"]
+  }
+};
+
+/* ============================================================
+   2. ELEMEN
+   ============================================================ */
+const grid         = document.getElementById('grid');
+const form         = document.getElementById('searchForm');
+const input        = document.getElementById('q');
+const resultTitle  = document.getElementById('resultTitle');
+const resultCount  = document.getElementById('resultCount');
+const chips        = document.getElementById('chips');
+const modal        = document.getElementById('modal');
+const toolbar      = document.getElementById('toolbar');
+
+let allResults = [];
+let activeStatus = 'all';
+let controller = null;
+let debounceTimer = null;
+
+/* ============================================================
+   3. DATA DEMO (muncul sebelum endpoint API diisi)
+   ============================================================ */
+const DEMO = [
+  { title:"Battle Through the Heavens", year:2018, episodes:120, status:"Ongoing", rating:8.4, genres:["Action","Fantasy","Adventure"], synopsis:"Xiao Yan, jenius muda yang kehilangan kekuatannya, berjuang mengembalikan kejayaannya dan menantang takdir." },
+  { title:"Soul Land", year:2018, episodes:260, status:"Ongoing", rating:8.7, genres:["Action","Fantasy"], synopsis:"Tang San bereinkarnasi di dunia roh dan membangun kekuatan bersama roh-roh legendaris." },
+  { title:"Perfect World", year:2021, episodes:180, status:"Ongoing", rating:8.1, genres:["Cultivation","Action"], synopsis:"Perjalanan Shi Hao, anak ajaib yang ditakdirkan mengubah du
